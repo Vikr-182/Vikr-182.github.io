@@ -1,0 +1,9 @@
+# Links for the venue badges on publications (keyed by the `abbr` field in papers.bib)
+"COLING-W":
+  url: https://loreslm.github.io/
+"ICRA":
+  url: https://2024.ieee-icra.org/
+"ICARA":
+  url: https://www.icara.us/
+"CASE":
+  url: https://case2023.org/
