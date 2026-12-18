@@ -1,0 +1,45 @@
+# Co-author links on the publications list. Key: last name in lowercase; firstname must match the .bib entry.
+"raj s":
+  - firstname: ["Bharath"]
+    url: https://in.linkedin.com/in/rath772k
+"suri":
+  - firstname: ["Garvit"]
+    url: https://in.linkedin.com/in/lordgavy01
+"sonavane":
+  - firstname: ["Raghav"]
+    url: https://www.linkedin.com/in/raghavsonavane
+"choudhary":
+  - firstname: ["Tushar"]
+    url: https://github.com/tusharc31/
+"chandhok":
+  - firstname: ["Shivam"]
+    url: https://scholar.google.com/citations?user=ZER2BeIAAAAJ&hl=en
+"priyadarshan":
+  - firstname: ["Shubham"]
+    url: https://rudeninja.github.io/
+"jain":
+  - firstname: ["Anushka"]
+    url: https://github.com/anushkaj1
+"singh":
+  - firstname: ["Arun K.", "Arun"]
+    url: https://scholar.google.com/citations?user=0zgDoIEAAAAJ&hl=en
+"srivastava":
+  - firstname: ["Siddharth"]
+    url: https://siddharthsrivastava.github.io/
+"jatavallabhula":
+  - firstname: ["Krishna Murthy"]
+    url: https://krrish94.github.io/
+"krishna":
+  - firstname: ["K. Madhava", "Madhava"]
+    url: https://scholar.google.com/citations?user=QDuPGHwAAAAJ&hl=en
+"kandath":
+  - firstname: ["Harikumar"]
+    url: https://www.researchgate.net/profile/Harikumar-Kandath
+"sharma":
+  - firstname: ["Basant"]
+    url: https://scholar.google.com/citations?user=2TpShTIAAAAJ&hl=en
+  - firstname: ["Sarthak"]
+    url: https://scholar.google.com/citations?user=4uKV9aIAAAAJ&hl=en
+"aanegola":
+  - firstname: ["Aakash"]
+    url: https://aa-aanegola.github.io/
