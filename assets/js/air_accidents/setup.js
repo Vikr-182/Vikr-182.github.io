@@ -1,0 +1,1 @@
+var i,slider_Data=new Array(0);for(i=0;i<=18;i++)slider_Data.push((2e3+i).toString());

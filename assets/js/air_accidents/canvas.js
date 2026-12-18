@@ -1,0 +1,1 @@
+for(var cv=document.getElementById("cv"),ctx=cv.getContext("2d"),i=0;i<=255;i++){ctx.beginPath();var color="rgb(255, "+(255-i).toString()+", "+(255-i).toString()+")";ctx.fillStyle=color,ctx.fillRect(2*i,0,2,50)}cv.onclick=function(t){var c=t.offsetX,o=t.offsetY;c=ctx.getImageData(c,o,1,1).data;alert("Color: rgb("+c[0]+", "+c[1]+", "+c[2]+")")};

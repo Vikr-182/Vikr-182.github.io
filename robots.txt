@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://vikr-182.github.io/sitemap.xml
