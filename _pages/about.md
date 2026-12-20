@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Software Engineer, <a href='https://about.google/'>Google</a> · AI Security
+subtitle: Software Engineer, <a href='https://about.google/'>Google</a>
 
 profile:
   align: left
