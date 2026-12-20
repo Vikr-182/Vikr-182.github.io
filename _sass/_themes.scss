@@ -215,3 +215,18 @@ html[data-theme-setting="light"] {
 article .profile .more-info { font-family: inherit; text-align: center; margin: 0.6rem 0 1rem; line-height: 1.7; }
 article .profile .more-info a { font-weight: 600; }
 article .profile .more-info .sep { color: var(--global-text-color-light); margin: 0 0.15rem; }
+
+/* News on the home page: fixed-height box that scrolls, with a rule underneath (as on the previous site) */
+.news .news-scroll { max-height: 250px; overflow-y: auto; margin-bottom: 1.5rem; border-bottom: 2px solid var(--global-text-color); }
+
+/* Blog page laid out like the previous site's: year headings, underlined titles, read time, published date */
+.blog-archive { padding-top: 1rem; }
+.blog-archive .blog-year { font-size: 1rem; font-weight: 600; color: var(--global-text-color-light); border-bottom: 1px solid var(--global-divider-color); padding-bottom: .4rem; margin: 1.5rem 0 1rem; }
+.blog-archive .blog-item { margin-bottom: 1.5rem; }
+.blog-archive .blog-title { font-size: 1.35rem; font-weight: 600; margin: 0 0 .1rem; }
+.blog-archive .blog-title a { text-decoration: underline; }
+.blog-archive .blog-readtime { font-size: .75rem; color: var(--global-text-color-light); margin: 0 0 .6rem; }
+.blog-archive .blog-excerpt { margin: 0 0 .4rem; }
+.blog-archive .blog-date { font-size: .95rem; margin: 0; }
+.blog-archive .blog-date i { margin-right: .25rem; }
+.blog-archive .blog-empty { color: var(--global-text-color-light); margin-top: 1rem; }
