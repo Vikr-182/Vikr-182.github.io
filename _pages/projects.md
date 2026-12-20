@@ -2,10 +2,9 @@
 layout: page
 title: projects
 permalink: /projects/
-description: research and engineering projects
+description: engineering and side projects
 nav: true
 nav_order: 3
-display_categories: [research, engineering]
 horizontal: true
 ---
 

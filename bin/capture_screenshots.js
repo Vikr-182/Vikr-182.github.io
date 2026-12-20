@@ -25,7 +25,6 @@ const SHOTS = [
   { name: "al-folio-preview", url: "/", theme: "light", height: 900 },
   { name: "light", url: "/", theme: "light", height: 1000 },
   { name: "dark", url: "/", theme: "dark", height: 1000 },
-  { name: "cv", url: "/cv/", theme: "light", height: 1100 },
   { name: "people", url: "/people/", theme: "light", height: 950 },
   { name: "publications", url: "/publications/", theme: "light", height: 1100 },
   { name: "projects", url: "/projects/", theme: "light", height: 1000 },

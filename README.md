@@ -11,7 +11,7 @@ Personal website of Vikrant Dewangan, built with [al-folio](https://github.com/a
 | Publications | `_bibliography/papers.bib` (preview images in `assets/img/publication_preview/`) |
 | Co-author and venue links | `_data/coauthors.yml`, `_data/venues.yml` |
 | Projects | `_projects/` |
-| CV page | `_data/cv.yml` |
+| Blog posts | `_posts/` (one file per post, named `YYYY-MM-DD-title.md`) |
 | Social links | `_data/socials.yml` |
 | Site settings | `_config.yml` |
 | Accent colour | `_sass/_themes.scss` |
