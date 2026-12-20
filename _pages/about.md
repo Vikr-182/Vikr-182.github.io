@@ -27,7 +27,7 @@ latest_posts:
   enabled: false
 ---
 
-I am a **Software Engineer at [Google](https://about.google/)** in the **AI Security** team, where I work on defending large language models against **prompt injection** and **jailbreak** attacks.
+I am a **Software Engineer at [Google](https://about.google/)** in the **[AI Security](https://cloud.google.com/security/products/model-armor)** team, where I work on defending large language models against **prompt injection** and **jailbreak** attacks.
 
 My research interests revolve around building **reliable, fair, and trustworthy foundation models**. I am interested in understanding what these models encode in their internal representations, how this information can be extracted and leveraged for downstream reasoning, and how these representations contribute to generalisation across tasks and domains.
 
