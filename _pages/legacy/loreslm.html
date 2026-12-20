@@ -11,7 +11,7 @@ sitemap: false
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>World Map Visualization</title>
     <link rel="stylesheet" href="/assets/css/loreslm/bulma.min.css">    
-    <link rel="stylesheet" href="/assets/css/loreslm/style.css?v=2026-12-20">
+    <link rel="stylesheet" href="/assets/css/loreslm/style.css?v=2026-12-20b">
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 
@@ -80,6 +80,17 @@ sitemap: false
     <div class="is-centered has-text-centered">Please scroll to the bottom for the Algorithm.</div>
     <div class="is-centered has-text-centered" style="padding-top: 40px;">
     <h1 class="title is-4 publlication-title">Token-Saving Ratio (TSR) Visualization</h1>
+    </div>
+    <!-- What the map shows: TSR as defined in Section 3.2 of the paper -->
+    <div class="tsr-explainer">
+      <p><strong>Token-Saving Ratio (TSR)</strong> is the share of tokens saved when a text is split with the
+      <em>optimal</em> segmentation instead of the usual <em>greedy</em> one, using the same vocabulary:</p>
+      \[
+        \mathrm{TSR} = \frac{|S_{\text{greedy}}(d)| - |S_{\text{optimal}}(d)|}{|S_{\text{greedy}}(d)|} \times 100\%
+      \]
+      <p>where \(|S(d)|\) is the number of tokens a segmentation produces for a document \(d\). A TSR of 4% means
+      4% fewer tokens for the same text. Each country is coloured by the average TSR of its languages (grey: no data);
+      hover over or tap a country for per-language values.</p>
     </div>
     <div id="controls">
         Vocab. size:

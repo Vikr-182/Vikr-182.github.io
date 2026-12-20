@@ -376,3 +376,20 @@ table.alg-table {
 .alg-math {
   font-family: "Courier New", monospace;
 }
+
+/* Short explanation of the Token-Saving Ratio above the map */
+.tsr-explainer {
+  max-width: 720px;
+  margin: 0.5rem auto 1.25rem;
+  padding: 0.9rem 1.2rem;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.tsr-explainer p { margin: 0.25rem 0; }
+@media (max-width: 768px) {
+  .tsr-explainer { margin: 0.5rem 0.75rem 1rem; font-size: 0.85rem; }
+}

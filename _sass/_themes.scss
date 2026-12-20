@@ -80,9 +80,11 @@ html[data-theme="dark"] {
   --global-code-bg-color: #{v.$code-bg-color-dark};
   --global-text-color: #{v.$grey-color-light};
   --global-text-color-light: #{v.$grey-color};
-  --global-theme-color: #8ab4f8;
-  --global-hover-color: #8ab4f8;
-  --global-hover-text-color: #{v.$white-color};
+  /* Green accent in dark mode, as on the previous site: #80c28a links, bright #03e825 on hover */
+  --global-theme-color: #80c28a;
+  --global-hover-color: #03e825;
+  /* dark text on the green hover backgrounds (white on green is hard to read) */
+  --global-hover-text-color: #1a1a1a;
   --global-footer-bg-color: #{v.$grey-color-light};
   --global-footer-text-color: #{v.$grey-color-dark};
   --global-footer-link-color: #{v.$black-color};
