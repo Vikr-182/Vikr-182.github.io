@@ -47,7 +47,10 @@ svg {
 
 /* Fancy tooltip */
 #tooltip {
-  position: absolute !important;
+  position: fixed !important;
+  left: 0;
+  top: 0;
+  z-index: 1000 !important;
   pointer-events: none !important;
   background: #222 !important;
   color: #fff !important;
@@ -56,7 +59,7 @@ svg {
   box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
   font-size: 0.85rem !important;
   line-height: 1.3rem !important;
-  max-width: 240px !important;
+  max-width: min(260px, calc(100vw - 24px)) !important;
 
   /* Fade in via transition */
   opacity: 0 !important;
@@ -65,6 +68,10 @@ svg {
 /* Show tooltip: set opacity=1 */
 #tooltip.show {
   opacity: 1 !important;
+}
+/* Bulma colours <strong> dark grey; keep the country name readable on the dark tooltip */
+#tooltip strong {
+  color: #fff !important;
 }
 
 /* LEGEND styling */

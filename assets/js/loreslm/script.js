@@ -13,8 +13,43 @@ const svg = d3.select('#map-container')
 // Create a group that will be zoomed/panned
 const g = svg.append("g");
 
-// Tooltip div
+// Tooltip div. Keep it directly under <body> and position it against the viewport
+// (position: fixed + clientX/clientY), so a positioned ancestor cannot shift it.
+document.body.appendChild(document.getElementById('tooltip'));
 const tooltip = d3.select('#tooltip');
+
+function placeTooltip(event) {
+  const node = tooltip.node();
+  const gap = 12;
+  const w = node.offsetWidth;
+  const h = node.offsetHeight;
+  let x = event.clientX + gap;
+  let y = event.clientY + gap;
+  // Flip to the other side of the cursor when it would run off the window
+  if (x + w > window.innerWidth - 4) x = event.clientX - w - gap;
+  if (y + h > window.innerHeight - 4) y = event.clientY - h - gap;
+  tooltip.style('left', Math.max(4, x) + 'px').style('top', Math.max(4, y) + 'px');
+}
+
+function showTooltip(event, d, metric) {
+  const cname = d.properties.name;
+  const rows = languagesByCountry.get(cname);
+  let html = `<strong>${cname}</strong><br/>`;
+  if (!rows) {
+    html += 'No data';
+  } else {
+    html += '<ul style="margin:0; padding-left:1em;">';
+    rows.forEach(r => {
+      html += `<li>${r.language}: ${r[metric]}</li>`;
+    });
+    html += '</ul>';
+  }
+  tooltip.html(html).classed('show', true);
+  placeTooltip(event);
+}
+
+// A fixed tooltip would stay put while the page scrolls under it, so hide it on scroll
+window.addEventListener('scroll', () => tooltip.classed('show', false), { passive: true });
 
 // Projection & path
 const projection = d3.geoMercator()
@@ -105,29 +140,9 @@ function drawMap(metric) {
         ? colorScale(val) 
         : '#ccc';
     })
-    // Tooltip
-    .on('mousemove', (event, d) => {
-      const cname = d.properties.name;
-      const rows = languagesByCountry.get(cname);
-
-      if (!rows) {
-        tooltip.html(`<strong>${cname}</strong><br/>No data`)
-          .style('left', (event.pageX + 10) + 'px')
-          .style('top', (event.pageY + 10) + 'px')
-          .classed('show', true);
-      } else {
-        let html = `<strong>${cname}</strong><br/><ul style="margin:0; padding-left:1em;">`;
-        rows.forEach(r => {
-          html += `<li>${r.language}: ${r[metric]}</li>`;
-        });
-        html += "</ul>";
-
-        tooltip.html(html)
-          .style('left', (event.pageX + 10) + 'px')
-          .style('top', (event.pageY + 10) + 'px')
-          .classed('show', true);
-      }
-    })
+    // Tooltip: follow the mouse; on touch screens a tap shows it
+    .on('mousemove', (event, d) => showTooltip(event, d, metric))
+    .on('click', (event, d) => showTooltip(event, d, metric))
     .on('mouseout', () => tooltip.classed('show', false));
 
   // EXIT
