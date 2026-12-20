@@ -232,3 +232,7 @@ article .profile .more-info .sep { color: var(--global-text-color-light); margin
 .blog-archive .blog-date { font-size: .95rem; margin: 0; }
 .blog-archive .blog-date i { margin-right: .25rem; }
 .blog-archive .blog-empty { color: var(--global-text-color-light); margin-top: 1rem; }
+
+/* Selected papers (selected = {true} in papers.bib) highlighted as on the previous site: light yellow, dark maroon in dark mode */
+.publications .row.selected-paper { background-color: #ffffe0; border-radius: 5px; padding-top: 20px; padding-bottom: 20px; margin-bottom: 10px; }
+html[data-theme="dark"] .publications .row.selected-paper { background-color: #291e23; }
