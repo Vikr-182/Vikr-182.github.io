@@ -163,6 +163,7 @@ function init_globe(){
 			var ip;
 			var cnt = 0;
 			links = [];
+			arcLines = []; // the grey ground lines, otherwise the previous year's stay
 			for (ip in cleaned_data) {
 				cnt = cnt + 1;
 				if (cnt < 10000000 && ip.slice(0, 4) == item) {
