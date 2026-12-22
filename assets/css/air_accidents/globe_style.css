@@ -33,6 +33,12 @@ html {
 	pointer-events: none;
 }
 
+/* The tooltips follow the mouse. Without this they slide under the pointer, which then
+   counts as being "on the tooltip", so they never notice the mouse leaving the route. */
+.qtip {
+	pointer-events: none;
+}
+
 .point {
 	opacity: .6;
 }
