@@ -77,7 +77,7 @@ function init_globe(){
 	function draw_globe(item) {
 		queue()
 			.defer(d3.json,
-				"https://raw.githubusercontent.com/Vikr-182/Air-Accidents-Visualizer/refs/heads/master/assets/static/world-110m.json"
+				"/assets/json/world-110m.json?v=2026-12-22"
 			)
 			.defer(d3.json, "https://raw.githubusercontent.com/Vikr-182/Air-Accidents-Visualizer/refs/heads/master/data/places.json")
 			.defer(d3.json, "https://raw.githubusercontent.com/Vikr-182/Air-Accidents-Visualizer/refs/heads/master/data/tmc.json")

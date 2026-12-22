@@ -97,7 +97,7 @@ svg.call(zoom);
 
 // Load data in parallel
 Promise.all([
-  d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson"),
+  d3.json("/assets/json/world.geojson?v=2026-12-22"),
   d3.csv("/assets/language_data.csv")
 ]).then(([world, csv]) => {
   geoData = world;
