@@ -1,5 +1,6 @@
 var mdnum = 6;
 var cnt_globe = 0;
+var globe_moving = false; // true while the globe is being dragged or zoomed
 /////////////////////////////////////////////////////////////////////////////////////////////
 function init_globe(){
 
@@ -67,7 +68,8 @@ function init_globe(){
 	// enable drag
 	drag = d3.drag()
 		.on("start", dragstarted)
-		.on("drag", dragged);
+		.on("drag", dragged)
+		.on("end", globe_move_end);
 
 	svg.call(drag);
 }
@@ -85,7 +87,9 @@ function init_globe(){
 		// enable zoom
 		var zoom = d3.zoom()
 			.scaleExtent([0.75, 50]) //bound zoom
-			.on("zoom", zoomed);
+			.on("start", globe_move_start)
+			.on("zoom", zoomed)
+			.on("end", globe_move_end);
 
 		svg.call(zoom);
 
@@ -240,6 +244,37 @@ function init_globe(){
 	}
 
 
+	// The routes are deleted and redrawn on every drag/zoom step. Their tooltips live in
+	// <body>, so they must be destroyed together with the routes or they stay on screen.
+	function remove_qtip() {
+		$(".flyer").each(function () {
+			var api = $(this).qtip("api");
+			if (api) {
+				api.destroy(true);
+			}
+		});
+		clear_crash_details();
+	}
+
+	function clear_crash_details() {
+		for (var ps = 0; ps < cnnt; ps++) {
+			$("#" + ps + "pass").css("fill", "grey");
+		}
+		$("#fatalities").text("");
+		$("#occupants").text("");
+	}
+
+	function globe_move_start() {
+		globe_moving = true;
+		remove_qtip();
+	}
+
+	function globe_move_end() {
+		globe_moving = false;
+		remove_qtip();
+		add_qtip();
+	}
+
 	function add_qtip() {
 		for (var i = 0; i < keys.length; i++) {
 			ip = keys[i];
@@ -304,6 +339,7 @@ function init_globe(){
 
 
 	function dragstarted() {
+		globe_move_start();
 		gpos0 = projection.invert(d3.mouse(this));
 		glow_gpos0 = glow_projection.invert(d3.mouse(this));
 		sgpos0 = sky.invert(d3.mouse(this));
@@ -395,6 +431,9 @@ function init_globe(){
 	var pilot = ['Centre of Gravity outside limits', 'Wrong takeoff configuration (flaps/trim)', 'Undershoot/overshoot', 'Heavy landing', 'Tailstrike', 'Gear-up landing', 'VFR flight in IMC', 'Loss of situational awareness', 'Landing or takeoff on wrong runway', "Flightcrew member's alcohol, drug usage", 'Rejected takeoff', 'Overloaded', 'Distraction in cockpit', 'Cargo door failure', 'Shutdown of wrong engine', "Flightcrew's failure to monitor instruments", 'Premature gear retraction on take-off', 'Wheel(s) up landing', 'Flightcrew  un(der)qualified', 'Normal landing', 'Controlled Flight Into Terrain (CFIT) - Water', 'Landing after unstabilized approach', 'Non-adherence to procedures', 'Insufficient rest / fatigue', 'Improper flap/slat usage', 'Premature descent', 'Bounced on landing', 'High speed landing', "Failure to follow AD and SB's", 'Wrong altimeter setting', 'Late landing', "Flightcrew member's mental condition", ''];
 	var weather = ['Icing', 'Windshear/downdraft', 'Lightningstrike', 'Low visibility', 'Precipitation-induced flame-out', 'Turbulence', 'Thunderstorm', ''];
 	function draw() {
+		if (!globe_moving) {
+			remove_qtip();
+		}
 		d3.selectAll(".flyers").remove();
 		d3.selectAll(".arcs").remove();
 		svg.append("g").attr("class", "arcs")
@@ -413,6 +452,10 @@ function init_globe(){
 			.attr("opacity", function (d) {
 				return fade_at_edge(d);
 			})
+			// routes on the far side are invisible, so they must not react to the mouse
+			.style("pointer-events", function (d) {
+				return fade_at_edge(d) < 0.01 ? "none" : null;
+			})
 			.attr("id", function (d) {
 				var st = "";
 				var tt = d.date.split("-");
@@ -422,6 +465,9 @@ function init_globe(){
 				return "bc" + st;
 			})
 			.on("mouseover", function (d) {
+				if (globe_moving) {
+					return;
+				}
 				$(this).css("cursor", "pointer");
 				console.log(d.passengers);
 				var actual = cnnt * d.passengers[0] / d.passengers[1];
@@ -434,11 +480,7 @@ function init_globe(){
 			})
 			.on("mouseout", function (d) {
 				$("#" + d.date).css("cursor", "pointer");
-				for (var ps = 0; ps < cnnt; ps++) {
-					$("#" + ps + "pass").css("fill", "grey");
-				}
-				$("#fatalities").text("");
-				$("#occupants").text("");
+				clear_crash_details();
 			})
 			.attr("stroke",function(d){
 				var pp = d["cause"];
@@ -464,7 +506,9 @@ function init_globe(){
 				}
 			})
 			;
-		add_qtip();
+		if (!globe_moving) {
+			add_qtip();
+		}
 	}
 
 	function fade_at_edge(d) {
@@ -510,6 +554,7 @@ function init_globe(){
 			// d3.selectAll("#bc" + st).remove();
 		}
 		if (cnt_globe  > 0){
+			remove_qtip();
 			d3.select("#svgDiv").select("svg").remove();
 		}
 		cnt_globe = cnt_globe + 1;
